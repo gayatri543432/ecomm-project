@@ -1,0 +1,172 @@
+<app-shell
+    ><section class="page-wrap moderation-page">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">PRODUCT MODERATION</span>
+          <h1>All products<span class="heading-period">.</span></h1>
+          <p>
+            Review each listing, browse its product photos, and keep the
+            marketplace up to date.
+          </p>
+        </div>
+        <button
+          class="button button-outline"
+          type="button"
+          (click)="load()"
+          [disabled]="loading()"
+        >
+          {{ loading() ? 'Refreshing…' : 'Refresh products' }}
+        </button>
+      </div>
+      @if (success()) {
+        <div class="notice notice-success" role="status">{{ success() }}</div>
+      }
+      @if (error()) {
+        <div class="notice notice-error" role="alert">{{ error() }}</div>
+      }
+      @if (loading()) {
+        <p class="muted">Loading products…</p>
+      } @else if (!products().length) {
+        <div class="empty-state">
+          <span class="empty-icon">▧</span>
+          <h2>No products yet</h2>
+          <p>New seller listings will appear here for review.</p>
+        </div>
+      } @else {
+        <div class="product-list">
+          @for (product of products(); track product._id) {
+            <article class="product-card">
+              <div
+                class="gallery"
+                [attr.aria-label]="product.name + ' product images'"
+              >
+                @if (currentImage(product); as image) {
+                  <img
+                    [src]="image"
+                    [alt]="product.name + ' photo ' + (imageIndex(product) + 1)"
+                    loading="lazy"
+                  />
+                } @else {
+                  <div class="image-placeholder" aria-label="No product image">
+                    {{ product.name.slice(0, 1) }}
+                  </div>
+                }
+                <span class="image-count">{{
+                  product.images?.length
+                    ? imageIndex(product) + 1 + ' / ' + product.images!.length
+                    : 'No photos'
+                }}</span>
+                @if ((product.images?.length ?? 0) > 1) {
+                  <button
+                    class="gallery-arrow gallery-prev"
+                    type="button"
+                    aria-label="Previous product photo"
+                    (click)="showImage(product, -1)"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    class="gallery-arrow gallery-next"
+                    type="button"
+                    aria-label="Next product photo"
+                    (click)="showImage(product, 1)"
+                  >
+                    ›
+                  </button>
+                  <div class="gallery-dots">
+                    @for (image of product.images; track $index) {
+                      <button
+                        type="button"
+                        [class.active]="imageIndex(product) === $index"
+                        [attr.aria-label]="'Show photo ' + ($index + 1)"
+                        (click)="selectImage(product, $index)"
+                      ></button>
+                    }
+                  </div>
+                }
+              </div>
+              <div class="product-details">
+                <div class="product-topline">
+                  <span class="eyebrow">LISTING REVIEW</span
+                  ><span
+                    class="status-pill"
+                    [class.status-pending]="
+                      status(product).toLowerCase() === 'pending'
+                    "
+                    [class.status-rejected]="
+                      status(product).toLowerCase() === 'rejected'
+                    "
+                    >{{ status(product) }}</span
+                  >
+                </div>
+                <h2>{{ product.name }}</h2>
+                <p class="product-description">
+                  {{
+                    product.description || 'No product description provided.'
+                  }}
+                </p>
+                <div class="product-facts">
+                  <div class="fact">
+                    <span>Price</span
+                    ><strong>{{
+                      product.price | currency: 'INR' : 'symbol' : '1.0-2'
+                    }}</strong>
+                  </div>
+                  <div class="fact">
+                    <span>Available stock</span
+                    ><strong>{{ product.stock }} units</strong>
+                  </div>
+                  <div class="fact">
+                    <span>Photos</span
+                    ><strong>{{ product.images?.length ?? 0 }} images</strong>
+                  </div>
+                </div>
+                <div class="review-actions">
+                  @if (canApprove(product)) {
+                    <button
+                      class="button button-small button-primary"
+                      type="button"
+                      (click)="setStatus(product, 'approved')"
+                      [disabled]="updatingId() !== ''"
+                    >
+                      Approve listing
+                    </button>
+                  }
+                  @if (canReject(product)) {
+                    <button
+                      class="button button-small button-outline"
+                      type="button"
+                      (click)="setStatus(product, 'rejected')"
+                      [disabled]="updatingId() !== ''"
+                    >
+                      Reject
+                    </button>
+                  }
+                  @if (canMarkPending(product)) {
+                    <button
+                      class="button button-small button-outline"
+                      type="button"
+                      (click)="setStatus(product, 'pending')"
+                      [disabled]="updatingId() !== ''"
+                    >
+                      Mark pending
+                    </button>
+                  }
+                  @if (
+                    !canApprove(product) &&
+                    !canReject(product) &&
+                    !canMarkPending(product)
+                  ) {
+                    <span class="muted">Review status unavailable</span>
+                  }
+                  @if (updatingId() === product._id) {
+                    <span class="muted">Saving…</span>
+                  }
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section></app-shell
+  >

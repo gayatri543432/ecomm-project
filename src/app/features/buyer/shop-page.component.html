@@ -1,0 +1,120 @@
+<app-shell>
+  <main class="morrow-shop">
+    <nav class="category-nav" aria-label="Shop by category">
+      <button type="button" [class.active]="selectedCategory() === ''" (click)="selectedCategory.set('')">Everything</button>
+      @for (category of categories(); track category._id) {
+        <button type="button" [class.active]="selectedCategory() === category._id" (click)="selectedCategory.set(category._id)">{{ category.name }}</button>
+      }
+    </nav>
+
+    <section class="morrow-hero" aria-labelledby="hero-title">
+      <div class="hero-floating-gallery" aria-hidden="true">
+        <div class="hero-float-row float-row-one"><div class="hero-float-track">
+          @for (product of products(); track product._id) { <span class="hero-float-image">@if (currentImage(product); as image) { <img [src]="image" alt=""> } @else { <i>{{ product.name.slice(0, 1) }}</i> }</span> }
+          @for (product of products(); track product._id) { <span class="hero-float-image">@if (currentImage(product); as image) { <img [src]="image" alt=""> } @else { <i>{{ product.name.slice(0, 1) }}</i> }</span> }
+        </div></div>
+        <div class="hero-float-row float-row-two"><div class="hero-float-track">
+          @for (product of products(); track product._id) { <span class="hero-float-image">@if (currentImage(product); as image) { <img [src]="image" alt=""> } @else { <i>{{ product.name.slice(0, 1) }}</i> }</span> }
+          @for (product of products(); track product._id) { <span class="hero-float-image">@if (currentImage(product); as image) { <img [src]="image" alt=""> } @else { <i>{{ product.name.slice(0, 1) }}</i> }</span> }
+        </div></div>
+      </div>
+      <div class="hero-copy">
+        <span class="hero-kicker"><span></span> A MARKETPLACE FOR GOOD THINGS</span>
+        <h1 id="hero-title">Make room for<br><em>the lovely things.</em></h1>
+        <p>Thoughtful finds from independent makers and small businesses. Picked with care, ready for your everyday.</p>
+        <button class="hero-cta" type="button" (click)="scrollToCollection()">Explore the collection <span aria-hidden="true">→</span></button>
+        <div class="hero-trust"><span>✳</span> Discover something made to last</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-orbit orbit-large"></div><div class="hero-orbit orbit-small"></div>
+        <div class="hero-sun"></div>
+        @if (products()[0]; as featured) {
+          <div class="hero-product">
+            @if (currentImage(featured); as image) { <img [src]="image" [alt]="featured.name"> }
+            @else { <span class="hero-product-placeholder">{{ featured.name.slice(0, 1) }}</span> }
+            <div class="hero-product-caption"><span>THE MORROW EDIT</span><strong>{{ featured.name }}</strong><b>{{ featured.price | currency:'INR':'symbol':'1.0-2' }}</b></div>
+          </div>
+        } @else {
+          <img class="hero-botanical" src="assets/floating-botanical.svg" alt="">
+        }
+        <span class="hero-spark spark-one">✳</span><span class="hero-spark spark-two">✳</span>
+      </div>
+      <span class="hero-index">01 <i></i> MORROW, WITH CARE</span>
+    </section>
+
+    @if (categories().length) {
+      <section class="category-section" aria-labelledby="category-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">A GOOD PLACE TO START</span><h2 id="category-title">Shop by category<span>.</span></h2></div>
+          <span class="section-aside">A little something for every day</span>
+        </div>
+        <div class="category-row">
+          @for (category of categories(); track category._id; let i = $index) {
+            <button class="category-tile" type="button" [class.selected]="selectedCategory() === category._id" (click)="selectCategory(category._id)">
+              <span class="category-art" [attr.data-tone]="i % 6">{{ category.name.slice(0, 1).toUpperCase() }}</span>
+              <strong>{{ category.name }}</strong><small>{{ categoryCount(category._id) }} finds</small>
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    <section class="collection-section" id="morrow-collection" aria-labelledby="products-heading">
+      <div class="section-heading collection-heading">
+        <div><span class="section-kicker">THOUGHTFULLY FOUND</span><h2 id="products-heading">The collection<span>.</span></h2><p>Good things, chosen with care.</p></div>
+        <span class="collection-count">{{ filteredProducts().length }} <small>finds</small></span>
+      </div>
+
+      <div class="collection-toolbar">
+        <label class="listing-search"><span aria-hidden="true">⌕</span><input type="search" [ngModel]="search()" (ngModelChange)="search.set($event)" placeholder="Search the collection" aria-label="Search products"></label>
+        <label class="price-filter"><span>Up to {{ priceLimit() ? (priceLimit() | currency:'INR':'symbol':'1.0-0') : (maxPrice() | currency:'INR':'symbol':'1.0-0') }}</span><input class="price-slider" type="range" min="0" [max]="maxPrice() || 1" step="1" [value]="priceLimit() || maxPrice()" (input)="priceLimit.set(+$any($event.target).value)" aria-label="Maximum product price"><button type="button" (click)="priceLimit.set(0)" [disabled]="priceLimit() === 0">Reset</button></label>
+        <label class="sort-control"><span>Sort</span><select [ngModel]="sortOrder()" (ngModelChange)="sortOrder.set($event)" aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label>
+      </div>
+
+      @if (selectedCategory() || search() || priceLimit()) {
+        <div class="active-filter"><span>Showing a more considered selection</span><button type="button" (click)="search.set(''); resetFilters()">Clear filters <span aria-hidden="true">×</span></button></div>
+      }
+      @if (loading()) {
+        <div class="loading-state" role="status" aria-live="polite"><span class="loading-spinner" aria-hidden="true"></span><span>Finding lovely things…</span></div>
+      }
+      @if (error()) {
+        <div class="notice notice-error" role="alert">{{ error() }} <button class="text-button" type="button" (click)="load()">Try again</button></div>
+      }
+      @if (!loading() && !error() && filteredProducts().length === 0) {
+        <div class="empty-state"><span class="empty-flower">✳</span><h2>No finds just yet</h2><p>Try another search or clear your filters to see everything in the collection.</p><button class="hero-cta" type="button" (click)="search.set(''); resetFilters()">Show me everything <span aria-hidden="true">→</span></button></div>
+      }
+      @if (!loading() && !error() && filteredProducts().length > 0) {
+        <div class="product-grid">
+          @for (product of filteredProducts(); track product._id; let i = $index) {
+            <article class="product-card" (mouseenter)="startHoverSlideshow(product)" (mouseleave)="stopHoverSlideshow()">
+              <div class="product-photo" [class]="'product-photo tone-' + (i % 6)">
+                <a class="photo-link" [routerLink]="['/product', product._id]" [state]="{ product }" [attr.aria-label]="'View ' + product.name">
+                  @if (currentImage(product); as image) { <img [src]="image" [alt]="product.name" loading="lazy"> }
+                  @else { <span class="product-placeholder">{{ product.name.slice(0, 1) }}</span> }
+                </a>
+                <span class="photo-tag">{{ categoryName(product) }}</span>
+                @if ((product.images?.length ?? 0) > 1) {
+                  <span class="photo-count">{{ imageIndex(product) + 1 }} / {{ product.images!.length }}</span>
+                  <button class="photo-control photo-prev" type="button" aria-label="Previous product photo" (click)="showImage(product, -1); $event.stopPropagation()">‹</button>
+                  <button class="photo-control photo-next" type="button" aria-label="Next product photo" (click)="showImage(product, 1); $event.stopPropagation()">›</button>
+                  <div class="photo-indicators">@for (image of product.images; track $index) { <button type="button" [class.active]="imageIndex(product) === $index" [attr.aria-label]="'Show photo ' + ($index + 1)" (click)="selectImage(product, $index); $event.stopPropagation()"></button> }</div>
+                }
+              </div>
+              <div class="product-info">
+                <span class="product-category">{{ categoryName(product) }}</span>
+                <a class="product-name" [routerLink]="['/product', product._id]" [state]="{ product }">{{ product.name }}</a>
+                <p class="product-description">{{ product.description || 'A thoughtful find for your home and everyday.' }}</p>
+                <div class="product-bottom"><strong class="product-price">{{ product.price | currency:'INR':'symbol':'1.0-2' }}</strong><button class="add-to-bag" type="button" (click)="addToCart(product)" [disabled]="product.stock < 1" [attr.aria-label]="product.stock > 0 ? 'Add ' + product.name + ' to bag' : product.name + ' is sold out'">{{ product.stock > 0 ? '＋' : '—' }}</button></div>
+              </div>
+            </article>
+          }
+        </div>
+      }
+      @if (!loading() && !error() && totalPages() > currentPage()) {
+        <div class="load-more"><span>Showing {{ products().length }} of {{ totalItems() }} finds</span><button class="load-more-button" type="button" (click)="loadMore()" [disabled]="loadingMore()">{{ loadingMore() ? 'Finding more…' : 'Discover more finds' }} <span aria-hidden="true">↓</span></button>@if (loadMoreError()) { <small class="field-error">{{ loadMoreError() }} <button class="text-button" type="button" (click)="loadMore()">Retry</button></small> }</div>
+      }
+    </section>
+
+    <section class="closing-note"><span class="closing-mark">m.</span><p>Find things that feel like <em>you.</em></p><span>Thoughtfully found. Happily kept.</span></section>
+  </main>
+</app-shell>

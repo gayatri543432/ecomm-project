@@ -1,0 +1,15 @@
+<app-shell><section class="page-wrap">
+    <div class="page-heading"><div><span class="eyebrow">SELLER ACCESS</span><h1>Seller applications<span class="heading-period">.</span></h1><p>Review sellers before they create product listings.</p></div><button class="button button-outline" type="button" (click)="load()" [disabled]="loading()">{{ loading() ? 'Refreshing…' : 'Refresh list' }}</button></div>
+    @if (success()) { <div class="notice notice-success" role="status">{{ success() }}</div> }
+    @if (error()) { <div class="notice notice-error" role="alert">{{ error() }}</div> }
+    @if (loading()) { <p class="muted">Loading seller applications…</p> }
+    @else if (!sellers().length) { <div class="empty-state"><span class="empty-icon">♙</span><h2>No seller applications found.</h2><p>New seller registrations will appear here for review.</p></div> }
+    @else { <div class="table-wrap"><table class="data-table"><thead><tr><th>Seller</th><th>Email</th><th>Status</th><th>Action</th></tr></thead><tbody>
+      @for (seller of sellers(); track seller.id) {
+        <tr><td>{{ seller.name }}</td><td>{{ seller.email || '—' }}</td><td><span class="status-pill" [class.status-pending]="seller.status.toLowerCase() !== 'approved'">{{ seller.status }}</span></td><td>
+          @if (seller.status.toLowerCase() !== 'approved') { <button class="button button-primary button-small" type="button" (click)="approve(seller)" [disabled]="approvingId() !== ''">{{ approvingId() === seller.id ? 'Approving…' : 'Approve seller' }}</button> }
+          @else { <span class="muted">Approved</span> }
+        </td></tr>
+      }
+    </tbody></table></div> }
+  </section></app-shell>

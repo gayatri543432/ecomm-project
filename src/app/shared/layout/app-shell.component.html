@@ -1,0 +1,50 @@
+
+    <header class="topbar">
+      <a class="brand" [routerLink]="homePath()"><span class="brand-mark">m</span><span>morrow<span class="brand-dot">.</span></span></a>
+      @if (role() === 'buyer') {
+        <nav class="main-nav" aria-label="Main navigation">
+          <a routerLink="/shop" routerLinkActive="active">Discover</a>
+          <a routerLink="/orders" routerLinkActive="active">Orders</a>
+        </nav>
+      } @else if (role() === 'seller') {
+        <nav class="main-nav" aria-label="Seller navigation">
+          <a routerLink="/seller/dashboard" routerLinkActive="active">Overview</a>
+          <a routerLink="/seller/products" routerLinkActive="active">Products</a>
+          <a routerLink="/seller/orders" routerLinkActive="active">Orders</a>
+          <a routerLink="/seller/profile" routerLinkActive="active">Profile</a>
+        </nav>
+      } @else if (role() === 'admin') {
+        <nav class="main-nav" aria-label="Admin navigation">
+          <a routerLink="/admin/dashboard" routerLinkActive="active">Overview</a>
+          <a routerLink="/admin/buyers" routerLinkActive="active">Buyers</a>
+          <a routerLink="/admin/sellers" routerLinkActive="active">Sellers</a>
+          <a routerLink="/admin/products" routerLinkActive="active">Products</a>
+          <a routerLink="/admin/categories" routerLinkActive="active">Categories</a>
+          <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
+        </nav>
+      }
+      <div class="top-actions">
+        @if (role() === 'buyer') {
+          <a class="icon-link" routerLink="/wishlist" aria-label="Wishlist">♡</a>
+          <a class="cart-link" routerLink="/cart" aria-label="Shopping cart">Bag <span>{{ cart.count() }}</span></a>
+        }
+        @if (auth.user(); as user) {
+          <button class="user-chip" (click)="logout()" [attr.aria-label]="'Sign out ' + (user.name || user.email || '')">
+            <span class="avatar">{{ (user.name || user.email || 'U').slice(0, 1).toUpperCase() }}</span>
+            <span class="user-label">{{ user.name || user.email || user.role }}</span>
+            <span class="logout-label">Sign out</span>
+          </button>
+        }
+      </div>
+    </header>
+    @if (cart.notice(); as notice) {
+      <aside class="cart-toast" [class.cart-toast-info]="notice.kind === 'info'" role="status" aria-live="polite">
+        <span class="toast-check" aria-hidden="true">{{ notice.kind === 'success' ? '✓' : 'i' }}</span>
+        <div class="toast-copy"><strong>{{ notice.title }}</strong><span>{{ notice.productName }}</span><small>{{ notice.message }}</small></div>
+        <a routerLink="/cart" (click)="cart.dismissNotice()">View bag <span aria-hidden="true">→</span></a>
+        <button class="toast-close" type="button" aria-label="Dismiss message" (click)="cart.dismissNotice()">×</button>
+      </aside>
+    }
+    <main class="app-content"><ng-content /></main>
+    <footer class="site-footer"><a class="brand brand-footer" [routerLink]="homePath()"><span class="brand-mark">m</span><span>morrow<span class="brand-dot">.</span></span></a><span>Thoughtful finds, made to be kept.</span><span>© {{ year }}</span></footer>
+  

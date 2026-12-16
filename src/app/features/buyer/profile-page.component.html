@@ -1,0 +1,36 @@
+<app-shell
+  ><section class="page-wrap narrow-page">
+    <div class="page-heading">
+      <div>
+        <span class="eyebrow">YOUR ACCOUNT</span>
+        <h1>Profile<span class="heading-period">.</span></h1>
+        <p>Your account details.</p>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-avatar">
+        {{
+          (auth.user()?.name || auth.user()?.email || "M")
+            .slice(0, 1)
+            .toUpperCase()
+        }}
+      </div>
+      <div class="profile-details">
+        <span class="eyebrow">MARKET MEMBER</span>
+        <h2>{{ auth.user()?.name || "Member" }}</h2>
+        <p>
+          {{
+            auth.user()?.email || "Email not available in your current session."
+          }}
+        </p>
+        <div class="profile-status">
+          <span class="status-pill">{{ auth.user()?.role || "buyer" }}</span>
+        </div>
+        <div class="notice notice-info">
+          Profile editing and address book require buyer profile endpoints,
+          which are not included in the backend API list.
+        </div>
+      </div>
+    </div>
+  </section></app-shell
+>

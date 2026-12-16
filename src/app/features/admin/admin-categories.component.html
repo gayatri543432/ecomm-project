@@ -1,0 +1,13 @@
+<app-shell><section class="page-wrap"><div class="page-heading"><div><span class="eyebrow">MARKETPLACE CATALOGUE</span><h1>Categories<span class="heading-period">.</span></h1><p>Add the categories sellers can select for their products.</p></div></div>
+    <div class="category-create-layout"><form class="form-card category-create-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-section-title"><span class="step-number">＋</span><div><h2>Add a category</h2><p>For example, Electronics.</p></div></div>
+      @if (success()) { <div class="notice notice-success" role="status">{{ success() }}</div> }
+      @if (createError()) { <div class="notice notice-error" role="alert">{{ createError() }}</div> }
+      <label class="field"><span>Category name <b>*</b></span><input formControlName="name" placeholder="Electronics" maxlength="80"><small class="field-error">{{ nameError() }}</small></label>
+      <label class="field"><span>Description <small>(optional)</small></span><textarea rows="3" formControlName="description" placeholder="Devices, accessories and home electronics"></textarea></label>
+      <button class="button button-primary" type="submit" [disabled]="form.invalid || submitting()">{{ submitting() ? 'Adding…' : 'Add category' }} <span>→</span></button>
+    </form><div class="category-help"><span class="tip-mark">◇</span><span class="eyebrow">FOR SELLERS</span><h2>Categories make products easier to find.</h2><p>Once added, the category appears in the seller’s Add Product dropdown. The product request will include its MongoDB ID.</p></div></div>
+    <div class="panel-heading category-list-heading"><div><span class="eyebrow">CURRENT CATEGORIES</span><h2>Available to sellers</h2></div><button class="text-button" (click)="load()" [disabled]="loading()">Refresh</button></div>
+    @if (error()) { <div class="notice notice-error" role="alert">{{ error() }} <button class="text-button" (click)="load()">Try again</button></div> }
+    @if (loading()) { <p class="muted">Loading categories…</p> } @else if (!categories().length) { <div class="empty-state"><span class="empty-icon">◇</span><h2>No categories yet.</h2><p>Add one above; sellers will be able to select it after the list refreshes.</p></div> } @else { <div class="category-admin-grid">@for (category of categories(); track category._id) {<article class="category-admin-card"><span class="category-mark">◇</span><div><span class="eyebrow">{{ category._id }}</span><h2>{{ category.name }}</h2><p>{{ category.description || 'No description provided.' }}</p></div></article>}</div> }
+  </section></app-shell>

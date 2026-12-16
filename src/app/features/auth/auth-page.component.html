@@ -1,0 +1,44 @@
+
+    <main class="auth-layout">
+      <section class="auth-art">
+        <a class="brand" routerLink="/shop"><span class="brand-mark">m</span><span>morrow<span class="brand-dot">.</span></span></a>
+        <div class="auth-art-copy"><span class="eyebrow">A marketplace for good things</span><h1>Find your<br>next favourite.</h1><p>Discover independent makers and the things they make with care.</p></div>
+        <div class="auth-art-note"><span class="art-spark">✳</span><span>Thoughtfully made,<br>easy to find.</span></div>
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-flower">✳</div>
+      </section>
+      <section class="auth-panel">
+        <a class="back-link" routerLink="/shop">← Back to store</a>
+        <div class="auth-card">
+          <div class="auth-role-icon">{{ mode().startsWith('seller') || (mode() === 'login' && selectedRole() === 'seller') ? '↗' : mode() === 'login' && selectedRole() === 'admin' ? '✦' : '♡' }}</div>
+          <span class="eyebrow">{{ roleLabel() }}</span>
+          <h2>{{ title() }}</h2>
+          <p class="muted">{{ subtitle() }}</p>
+          @if (mode().includes('register')) {
+            <div class="notice notice-info"><strong>{{ mode().startsWith('seller') ? 'Seller accounts require admin approval.' : 'Create your Morrow account.' }}</strong><br>Enter your name, email, and a password from 8 to 128 characters.</div>
+          }
+          @if (registrationSuccess()) { <div class="notice notice-success" role="status">{{ registrationSuccess() }}</div> }
+          @if (error()) { <div class="notice notice-error" role="alert">{{ error() }}</div> }
+          @if (!registrationSuccess()) { <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            @if (mode().includes('register')) {
+              <label class="field"><span>Full name</span><input type="text" formControlName="name" autocomplete="name" placeholder="Your name"><small class="field-error">{{ fieldError('name') }}</small></label>
+            }
+            @if (!mode().includes('register') && !roleLocked()) { <label class="field"><span>Login as</span><select [value]="selectedRole()" (change)="selectRole($event)"><option value="buyer">Buyer</option><option value="seller">Seller</option><option value="admin">Admin</option></select></label> }
+            <label class="field"><span>Email address</span><input type="email" formControlName="email" autocomplete="email" placeholder="you@example.com"><small class="field-error">{{ fieldError('email') }}</small></label>
+            <label class="field"><span>Password</span><input type="password" formControlName="password" [autocomplete]="mode().includes('register') ? 'new-password' : 'current-password'" placeholder="At least 8 characters"><small class="field-error">{{ fieldError('password') }}</small></label>
+            <button class="button button-primary button-wide" type="submit" [disabled]="form.invalid || busy()">{{ busy() ? 'Please wait…' : submitLabel() }} <span>→</span></button>
+          </form> }
+          @if (mode() === 'login') {
+            <p class="auth-switch">New to Morrow? <a routerLink="/auth/register">Create an account</a></p>
+            @if (selectedRole() !== 'seller') { <p class="auth-switch">Selling on Morrow? <a routerLink="/seller/login">Seller sign in</a></p> }
+            <p class="auth-switch">Want to sell on Morrow? <a routerLink="/seller/register">Register as a seller</a></p>
+          }
+          @if (mode() === 'buyer-register') {
+            <p class="auth-switch">Already have an account? <a routerLink="/auth/login">Sign in</a></p>
+            <p class="auth-switch">Want to sell on Morrow? <a routerLink="/seller/register">Register as a seller</a></p>
+          }
+          @if (mode() === 'seller-register') { <p class="auth-switch">Already selling? <a routerLink="/seller/login">Seller sign in</a></p> }
+        </div>
+        <div class="auth-footer"><span>Sign in securely to your Morrow account</span></div>
+      </section>
+    </main>
+  

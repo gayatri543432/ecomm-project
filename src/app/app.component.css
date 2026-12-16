@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.floating-background {
+  position: fixed;
+  z-index: 0;
+  top: 14%;
+  right: clamp(-42px, 3vw, 48px);
+  width: clamp(130px, 18vw, 230px);
+  pointer-events: none;
+  opacity: 0.2;
+  animation: botanical-drift 9s ease-in-out infinite;
+}
+
+.floating-background img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes botanical-drift {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-16px) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-background { animation: none; }
+}

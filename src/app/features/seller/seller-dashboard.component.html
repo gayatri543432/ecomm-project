@@ -1,0 +1,97 @@
+<app-shell
+  ><section class="dashboard-page">
+    <div class="dashboard-welcome">
+      <div>
+        <span class="eyebrow">YOUR STUDIO</span>
+        <h1>Good things start here<span class="heading-period">.</span></h1>
+        <p>
+          Welcome back{{ auth.user()?.name ? ", " + auth.user()?.name : "" }}.
+          Here’s your shop at a glance.
+        </p>
+      </div>
+      <a class="button button-primary" routerLink="/seller/products/new"
+        >Add a product <span>＋</span></a
+      >
+    </div>
+    @if (auth.isSellerApproved() === false) {
+      <div class="notice notice-warning">
+        <strong>Your seller application is under review.</strong> You can
+        prepare your shop, but adding products is enabled after approval.
+      </div>
+    }
+    @if (error()) {
+      <div class="notice notice-error">{{ error() }}</div>
+    }
+    <div class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-icon sage">▧</span
+        ><span class="eyebrow">MY PRODUCTS</span
+        ><strong>{{ loading() ? "—" : myProducts().length }}</strong
+        ><small>From the available product feed</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon apricot">◷</span
+        ><span class="eyebrow">PENDING REVIEW</span
+        ><strong>{{ loading() ? "—" : pendingCount() }}</strong
+        ><small>Awaiting admin approval</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon lavender">↗</span
+        ><span class="eyebrow">IN STOCK</span
+        ><strong>{{ loading() ? "—" : stockCount() }}</strong
+        ><small>Listings currently available</small>
+      </article>
+    </div>
+    <div class="dashboard-columns">
+      <section class="panel-card">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">RECENT LISTINGS</span>
+            <h2>Products</h2>
+          </div>
+          <a class="text-link" routerLink="/seller/products">View all →</a>
+        </div>
+        @if (loading()) {
+          <p class="muted">Loading your listings…</p>
+        } @else if (!myProducts().length) {
+          <div class="inline-empty">
+            <span>✳</span>
+            <div>
+              <strong>Your shop is ready for its first listing.</strong>
+              <p>Add a product to begin sharing your work.</p>
+            </div>
+          </div>
+        } @else {
+          <div class="mini-product-list">
+            @for (product of myProducts().slice(0, 4); track product._id) {
+              <div class="mini-product-row">
+                <span class="mini-product-avatar">{{
+                  product.name.slice(0, 1)
+                }}</span>
+                <div>
+                  <strong>{{ product.name }}</strong
+                  ><small>{{ product.stock }} in stock</small>
+                </div>
+                <span
+                  class="status-pill"
+                  [class.status-pending]="status(product) === 'Pending'"
+                  >{{ status(product) }}</span
+                >
+              </div>
+            }
+          </div>
+        }
+      </section>
+      <aside class="seller-tip">
+        <span class="tip-mark">✳</span
+        ><span class="eyebrow">A MARKET NOTE</span>
+        <h2>Make room for good things.</h2>
+        <p>
+          New listings are reviewed by our team before they appear in the
+          collection.
+        </p>
+        <a routerLink="/seller/products/new">Add your first product →</a>
+      </aside>
+    </div>
+  </section></app-shell
+>
