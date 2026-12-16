@@ -51,9 +51,9 @@ export class AuthPageComponent {
     });
   }
 
-  roleLabel(): string { return this.mode() === 'seller-register' ? 'Seller account' : this.mode() === 'buyer-register' ? 'Your Morrow account' : `${this.selectedRole()[0].toUpperCase()}${this.selectedRole().slice(1)} sign in`; }
-  title(): string { return this.mode() === 'seller-register' ? 'Register as a seller.' : this.mode() === 'buyer-register' ? 'Join Morrow.' : 'Good to see you.'; }
-  subtitle(): string { return this.mode() === 'seller-register' ? 'Create your seller account to set up a shop and share your products.' : this.mode() === 'buyer-register' ? 'Create your account and start discovering.' : 'Sign in to continue to your Morrow account.'; }
+  roleLabel(): string { return this.mode() === 'seller-register' ? 'Seller account' : this.mode() === 'buyer-register' ? 'Your Veyora account' : `${this.selectedRole()[0].toUpperCase()}${this.selectedRole().slice(1)} sign in`; }
+  title(): string { return this.mode() === 'seller-register' ? 'Register as a seller.' : this.mode() === 'buyer-register' ? 'Join Veyora.' : 'Good to see you.'; }
+  subtitle(): string { return this.mode() === 'seller-register' ? 'Create your seller account to set up a shop and share your products.' : this.mode() === 'buyer-register' ? 'Create your account and start discovering.' : 'Sign in to continue to your Veyora account.'; }
   submitLabel(): string { return this.mode() === 'seller-register' ? 'Apply as a seller' : this.mode() === 'buyer-register' ? 'Create account' : 'Sign in'; }
   selectRole(event: Event): void { this.selectedRole.set((event.target as HTMLSelectElement).value as UserRole); }
 

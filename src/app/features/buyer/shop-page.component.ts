@@ -65,17 +65,27 @@ export class ShopPageComponent implements OnInit, OnDestroy {
   }
   categoryName(product: Product): string {
     if (typeof product.category === 'object' && product.category) return product.category.name;
-    return this.categories().find(category => category._id === product.category)?.name ?? 'Morrow find';
+    return this.categories().find(category => category._id === product.category)?.name ?? 'Veyora find';
   }
   categoryCount(categoryId: string): number {
     return this.products().filter(product => typeof product.category === 'string' ? product.category === categoryId : product.category?._id === categoryId).length;
+  }
+  categoryImage(categoryId: string): string | undefined {
+    return this.products().find(product => {
+      const productCategory = typeof product.category === 'string' ? product.category : product.category?._id;
+      return productCategory === categoryId && (product.images?.length ?? 0) > 0;
+    })?.images?.[0];
   }
   selectCategory(categoryId: string): void {
     this.selectedCategory.set(categoryId);
     this.scrollToCollection();
   }
+  selectAllCategories(): void {
+    this.selectedCategory.set('');
+    this.scrollToCollection();
+  }
   scrollToCollection(): void {
-    document.getElementById('morrow-collection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('veyora-collection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   imageIndex(product: Product): number { return this.imageIndexes()[product._id] ?? 0; }
   currentImage(product: Product): string | undefined { return product.images?.[this.imageIndex(product)]; }

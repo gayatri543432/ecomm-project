@@ -1,6 +1,6 @@
 
     <header class="topbar">
-      <a class="brand" [routerLink]="homePath()"><span class="brand-mark">m</span><span>morrow<span class="brand-dot">.</span></span></a>
+      <a class="brand" [routerLink]="homePath()"><span class="brand-mark">v</span><span>veyora<span class="brand-dot">.</span></span></a>
       @if (role() === 'buyer') {
         <nav class="main-nav" aria-label="Main navigation">
           <a routerLink="/shop" routerLinkActive="active">Discover</a>
@@ -26,7 +26,7 @@
       <div class="top-actions">
         @if (role() === 'buyer') {
           <a class="icon-link" routerLink="/wishlist" aria-label="Wishlist">♡</a>
-          <a class="cart-link" routerLink="/cart" aria-label="Shopping cart">Bag <span>{{ cart.count() }}</span></a>
+          <a class="cart-link" routerLink="/cart" aria-label="Shopping cart"><img src="assets/cart-icon.svg" alt="">Bag <span>{{ cart.count() }}</span></a>
         }
         @if (auth.user(); as user) {
           <button class="user-chip" (click)="logout()" [attr.aria-label]="'Sign out ' + (user.name || user.email || '')">
@@ -46,5 +46,5 @@
       </aside>
     }
     <main class="app-content"><ng-content /></main>
-    <footer class="site-footer"><a class="brand brand-footer" [routerLink]="homePath()"><span class="brand-mark">m</span><span>morrow<span class="brand-dot">.</span></span></a><span>Thoughtful finds, made to be kept.</span><span>© {{ year }}</span></footer>
+    <footer class="site-footer"><a class="brand brand-footer" [routerLink]="homePath()"><span class="brand-mark">v</span><span>veyora<span class="brand-dot">.</span></span></a><span>Thoughtful finds, made to be kept.</span><span>© {{ year }}</span></footer>
   

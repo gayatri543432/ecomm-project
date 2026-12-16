@@ -1,4 +1,4 @@
-# Morrow — E-commerce frontend
+# Veyora — E-commerce frontend
 
 Responsive Angular 20 storefront and role-based workspace UI for buyer, seller, and admin flows.
 

@@ -38,6 +38,7 @@
 .cart-toast > a span { margin-left: 3px; font-size: 13px; }
 .toast-close { width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #82919a; background: transparent; cursor: pointer; font-size: 18px; }
 .toast-close:hover { color: #293746; background: #edf5f8; }
+.cart-link img { width: 18px; height: 18px; display: block; }
 .cart-toast-info { border-color: #e3e8ec; }
 .cart-toast-info .toast-check { color: #477b95; background: #e8f2f6; }
 

@@ -1,7 +1,7 @@
 
     <main class="auth-layout">
       <section class="auth-art">
-        <a class="brand" routerLink="/shop"><span class="brand-mark">m</span><span>morrow<span class="brand-dot">.</span></span></a>
+        <a class="brand" routerLink="/shop"><span class="brand-mark">v</span><span>veyora<span class="brand-dot">.</span></span></a>
         <div class="auth-art-copy"><span class="eyebrow">A marketplace for good things</span><h1>Find your<br>next favourite.</h1><p>Discover independent makers and the things they make with care.</p></div>
         <div class="auth-art-note"><span class="art-spark">✳</span><span>Thoughtfully made,<br>easy to find.</span></div>
         <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-flower">✳</div>
@@ -14,7 +14,7 @@
           <h2>{{ title() }}</h2>
           <p class="muted">{{ subtitle() }}</p>
           @if (mode().includes('register')) {
-            <div class="notice notice-info"><strong>{{ mode().startsWith('seller') ? 'Seller accounts require admin approval.' : 'Create your Morrow account.' }}</strong><br>Enter your name, email, and a password from 8 to 128 characters.</div>
+            <div class="notice notice-info"><strong>{{ mode().startsWith('seller') ? 'Seller accounts require admin approval.' : 'Create your Veyora account.' }}</strong><br>Enter your name, email, and a password from 8 to 128 characters.</div>
           }
           @if (registrationSuccess()) { <div class="notice notice-success" role="status">{{ registrationSuccess() }}</div> }
           @if (error()) { <div class="notice notice-error" role="alert">{{ error() }}</div> }
@@ -28,17 +28,17 @@
             <button class="button button-primary button-wide" type="submit" [disabled]="form.invalid || busy()">{{ busy() ? 'Please wait…' : submitLabel() }} <span>→</span></button>
           </form> }
           @if (mode() === 'login') {
-            <p class="auth-switch">New to Morrow? <a routerLink="/auth/register">Create an account</a></p>
-            @if (selectedRole() !== 'seller') { <p class="auth-switch">Selling on Morrow? <a routerLink="/seller/login">Seller sign in</a></p> }
-            <p class="auth-switch">Want to sell on Morrow? <a routerLink="/seller/register">Register as a seller</a></p>
+            <p class="auth-switch">New to Veyora? <a routerLink="/auth/register">Create an account</a></p>
+            @if (selectedRole() !== 'seller') { <p class="auth-switch">Selling on Veyora? <a routerLink="/seller/login">Seller sign in</a></p> }
+            <p class="auth-switch">Want to sell on Veyora? <a routerLink="/seller/register">Register as a seller</a></p>
           }
           @if (mode() === 'buyer-register') {
             <p class="auth-switch">Already have an account? <a routerLink="/auth/login">Sign in</a></p>
-            <p class="auth-switch">Want to sell on Morrow? <a routerLink="/seller/register">Register as a seller</a></p>
+            <p class="auth-switch">Want to sell on Veyora? <a routerLink="/seller/register">Register as a seller</a></p>
           }
           @if (mode() === 'seller-register') { <p class="auth-switch">Already selling? <a routerLink="/seller/login">Seller sign in</a></p> }
         </div>
-        <div class="auth-footer"><span>Sign in securely to your Morrow account</span></div>
+        <div class="auth-footer"><span>Sign in securely to your Veyora account</span></div>
       </section>
     </main>
   

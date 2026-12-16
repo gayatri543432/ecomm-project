@@ -5,7 +5,7 @@
       @if (error()) { <div class="notice notice-error" role="alert">{{ error() }}</div> }
       @if (!loading() && product(); as item) {
         <div class="product-detail-grid"><div class="detail-image tone-2">@if (item.images?.[0]; as image) { <img [src]="image" [alt]="item.name"> } @else { <span>{{ item.name.slice(0,1) }}</span> }</div>
-          <div class="detail-copy"><span class="eyebrow">{{ categoryName() }}</span><h1>{{ item.name }}</h1><div class="detail-price">{{ item.price | currency:'INR':'symbol':'1.0-2' }}</div><p class="detail-description">{{ item.description || 'A thoughtfully selected find from the Morrow collection.' }}</p><div class="detail-stock">{{ item.stock > 0 ? item.stock + ' available' : 'Currently unavailable' }}</div>
+          <div class="detail-copy"><span class="eyebrow">{{ categoryName() }}</span><h1>{{ item.name }}</h1><div class="detail-price">{{ item.price | currency:'INR':'symbol':'1.0-2' }}</div><p class="detail-description">{{ item.description || 'A thoughtfully selected find from the Veyora collection.' }}</p><div class="detail-stock">{{ item.stock > 0 ? item.stock + ' available' : 'Currently unavailable' }}</div>
             <div class="detail-actions"><button class="button button-dark" (click)="addToCart()" [disabled]="item.stock < 1">Add to bag <span>→</span></button><button class="button button-outline" (click)="toggleWishlist()">{{ saved() ? '♥ Saved' : '♡ Save' }}</button></div>
             <div class="detail-promise"><span>✳</span><div><strong>Selected with care</strong><small>From a community of independent sellers.</small></div></div>
           </div>

@@ -1,13 +1,13 @@
 <app-shell>
-  <main class="morrow-shop">
+  <main class="veyora-shop">
     <nav class="category-nav" aria-label="Shop by category">
-      <button type="button" [class.active]="selectedCategory() === ''" (click)="selectedCategory.set('')">Everything</button>
+      <button type="button" [class.active]="selectedCategory() === ''" (click)="selectAllCategories()">Everything</button>
       @for (category of categories(); track category._id) {
-        <button type="button" [class.active]="selectedCategory() === category._id" (click)="selectedCategory.set(category._id)">{{ category.name }}</button>
+        <button type="button" [class.active]="selectedCategory() === category._id" (click)="selectCategory(category._id)">{{ category.name }}</button>
       }
     </nav>
 
-    <section class="morrow-hero" aria-labelledby="hero-title">
+    <section class="veyora-hero" aria-labelledby="hero-title">
       <div class="hero-floating-gallery" aria-hidden="true">
         <div class="hero-float-row float-row-one"><div class="hero-float-track">
           @for (product of products(); track product._id) { <span class="hero-float-image">@if (currentImage(product); as image) { <img [src]="image" alt=""> } @else { <i>{{ product.name.slice(0, 1) }}</i> }</span> }
@@ -32,14 +32,22 @@
           <div class="hero-product">
             @if (currentImage(featured); as image) { <img [src]="image" [alt]="featured.name"> }
             @else { <span class="hero-product-placeholder">{{ featured.name.slice(0, 1) }}</span> }
-            <div class="hero-product-caption"><span>THE MORROW EDIT</span><strong>{{ featured.name }}</strong><b>{{ featured.price | currency:'INR':'symbol':'1.0-2' }}</b></div>
+            <div class="hero-product-caption"><span>THE VEYORA EDIT</span><strong>{{ featured.name }}</strong><b>{{ featured.price | currency:'INR':'symbol':'1.0-2' }}</b></div>
           </div>
         } @else {
           <img class="hero-botanical" src="assets/floating-botanical.svg" alt="">
         }
         <span class="hero-spark spark-one">✳</span><span class="hero-spark spark-two">✳</span>
       </div>
-      <span class="hero-index">01 <i></i> MORROW, WITH CARE</span>
+      <span class="hero-index">01 <i></i> VEYORA, WITH CARE</span>
+    </section>
+
+    <section class="trust-strip" aria-label="The Veyora difference">
+      <div class="trust-item"><span class="trust-number">01</span><div><strong>Independent by nature</strong><small>Finds from small businesses and makers.</small></div></div>
+      <span class="trust-divider" aria-hidden="true"></span>
+      <div class="trust-item"><span class="trust-number">02</span><div><strong>Chosen with intention</strong><small>Thoughtful pieces for everyday life.</small></div></div>
+      <span class="trust-divider" aria-hidden="true"></span>
+      <div class="trust-item"><span class="trust-number">03</span><div><strong>A little joy, delivered</strong><small>Discover something that feels like you.</small></div></div>
     </section>
 
     @if (categories().length) {
@@ -51,7 +59,10 @@
         <div class="category-row">
           @for (category of categories(); track category._id; let i = $index) {
             <button class="category-tile" type="button" [class.selected]="selectedCategory() === category._id" (click)="selectCategory(category._id)">
-              <span class="category-art" [attr.data-tone]="i % 6">{{ category.name.slice(0, 1).toUpperCase() }}</span>
+              <span class="category-art" [attr.data-tone]="i % 6">
+                @if (categoryImage(category._id); as image) { <img [src]="image" [alt]="category.name" loading="lazy"> }
+                @else { <span>{{ category.name.slice(0, 1).toUpperCase() }}</span> }
+              </span>
               <strong>{{ category.name }}</strong><small>{{ categoryCount(category._id) }} finds</small>
             </button>
           }
@@ -59,7 +70,7 @@
       </section>
     }
 
-    <section class="collection-section" id="morrow-collection" aria-labelledby="products-heading">
+    <section class="collection-section" id="veyora-collection" aria-labelledby="products-heading">
       <div class="section-heading collection-heading">
         <div><span class="section-kicker">THOUGHTFULLY FOUND</span><h2 id="products-heading">The collection<span>.</span></h2><p>Good things, chosen with care.</p></div>
         <span class="collection-count">{{ filteredProducts().length }} <small>finds</small></span>

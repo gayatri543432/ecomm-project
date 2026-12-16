@@ -197,3 +197,89 @@ body {
   .page-heading { padding: 21px; border-radius: 15px; }
   .product-card { padding: 6px 6px 9px; border-radius: 13px; }
 }
+
+/* Veyora navigation */
+.topbar {
+  height: 76px;
+  gap: clamp(24px, 4vw, 58px);
+  border-bottom: 1px solid rgba(30, 99, 132, .1);
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 8px 28px rgba(35, 73, 94, .055);
+}
+
+.brand { gap: 11px; color: #243b4e; font-size: 21px; letter-spacing: -.8px; }
+.brand-mark {
+  border-radius: 11px 11px 11px 4px;
+  background: linear-gradient(145deg, #38afd4, #087fae);
+  box-shadow: 0 5px 12px rgba(8, 127, 174, .2);
+  font-size: 17px;
+}
+.main-nav { gap: 5px; }
+.main-nav a {
+  padding: 10px 14px;
+  border-radius: 22px;
+  color: #718091;
+  font-size: 11px;
+  transition: color .18s ease, background .18s ease;
+}
+.main-nav a:hover,
+.main-nav a.active { color: #087fae; background: #eaf6fa; }
+.main-nav a.active::after { display: none; }
+.top-actions { gap: 11px; }
+.icon-link {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e4edf1;
+  border-radius: 50%;
+  color: #397c98;
+  background: #fff;
+  font-size: 22px;
+  transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+.icon-link:hover { transform: translateY(-1px); color: #087fae; background: #eff8fb; }
+.cart-link {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #dfeaf0;
+  border-radius: 22px;
+  color: #345166;
+  background: #fff;
+  font-size: 10px;
+  transition: border-color .2s ease, background .2s ease;
+}
+.cart-link:hover { border-color: #b7dbe8; background: #f5fbfd; }
+.cart-link span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: #fff;
+  background: #128db9;
+  font-size: 9px;
+}
+.user-chip { border-radius: 24px; transition: background .18s ease; }
+.user-chip:hover { background: #f0f7fa; }
+.avatar { color: #087fae; background: #e0f1f7; }
+
+@media (max-width: 900px) {
+  .topbar { gap: 17px; }
+  .main-nav { gap: 2px; }
+  .main-nav a { padding-inline: 10px; font-size: 10px; }
+}
+
+@media (max-width: 680px) {
+  .topbar { height: auto; min-height: 68px; gap: 0 12px; padding: 10px 16px 0; }
+  .brand { font-size: 19px; }
+  .brand-mark { width: 27px; height: 27px; }
+  .top-actions { gap: 8px; }
+  .icon-link { width: 32px; height: 32px; font-size: 19px; }
+  .cart-link { min-height: 32px; gap: 5px; padding-inline: 9px; font-size: 9px; }
+  .cart-link img { width: 16px; height: 16px; }
+  .cart-link span { width: 18px; height: 18px; }
+  .main-nav { order: 3; flex: 0 0 100%; height: 44px; gap: 6px; overflow-x: auto; }
+  .main-nav a { flex: 0 0 auto; padding: 8px 12px; font-size: 10px; }
+}
