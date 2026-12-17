@@ -6,6 +6,7 @@ import { finalize } from 'rxjs';
 import { Category, Product } from '../../core/models/commerce.models';
 import { CatalogService } from '../../core/services/catalog.service';
 import { CartService } from '../../core/services/cart.service';
+import { WishlistService } from '../../core/services/wishlist.service';
 import { apiErrorMessage } from '../../core/services/auth.service';
 import { AppShellComponent } from '../../shared/layout/app-shell.component';
 
@@ -18,6 +19,7 @@ import { AppShellComponent } from '../../shared/layout/app-shell.component';
 export class ShopPageComponent implements OnInit, OnDestroy {
   private readonly catalog = inject(CatalogService);
   private readonly cart = inject(CartService);
+  private readonly wishlist = inject(WishlistService);
   private hoverTimer?: ReturnType<typeof setInterval>;
   readonly products = signal<Product[]>([]);
   readonly categories = signal<Category[]>([]);
@@ -102,5 +104,7 @@ export class ShopPageComponent implements OnInit, OnDestroy {
   }
   stopHoverSlideshow(): void { if (this.hoverTimer) clearInterval(this.hoverTimer); this.hoverTimer = undefined; }
   addToCart(product: Product): void { this.cart.add(product); }
+  isWishlisted(product: Product): boolean { return this.wishlist.contains(product._id); }
+  toggleWishlist(product: Product): void { this.wishlist.toggle(product); }
   resetFilters(): void { this.selectedCategory.set(''); this.priceLimit.set(0); }
 }
